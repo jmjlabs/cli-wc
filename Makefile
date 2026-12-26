@@ -1,4 +1,4 @@
-.PHONY: build release test lint fmt clean
+.PHONY: build release test lint fmt build-pages clean
 
 build:
 	cargo build
@@ -16,5 +16,12 @@ lint:
 fmt:
 	cargo fmt --all
 
+build-pages:
+	rm -rf dist
+	mkdir -p dist
+	cp -R web/. dist/
+	wasm-pack build --release --target web --out-dir dist/pkg -- --features wasm
+
 clean:
 	cargo clean
+	rm -rf dist

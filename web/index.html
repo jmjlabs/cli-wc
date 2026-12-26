@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cli-wc — Streaming Line, Word, Char &amp; Byte Counter | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // CLI Utilities (Rust + WebAssembly)</div>
+      <h1>cli-wc</h1>
+      <p class="subtitle">Single-pass streaming counter for lines (<code>-l</code>), words (<code>-w</code>), UTF-8 characters (<code>-m</code>), and raw bytes (<code>-c</code>). Uses a fixed-size read buffer and 4-byte stack carry array for split multibyte sequences.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Rust WASM Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title">
+        <span>Input Stream &amp; Flags</span>
+        <span>POSIX + UTF-8</span>
+      </div>
+
+      <div class="preset-bar">
+        <button type="button" data-preset="ascii">ASCII Text</button>
+        <button type="button" data-preset="utf8">Multibyte UTF-8</button>
+        <button type="button" data-preset="binary">Invalid UTF-8 / Binary</button>
+        <button type="button" data-preset="empty">Empty Stream</button>
+        <label class="file-btn" for="fileInput">Upload File</label>
+        <input id="fileInput" type="file" hidden />
+      </div>
+
+      <div class="field-group">
+        <label for="inputText">stdin Content <span id="sourceLabel">(text input)</span></label>
+        <textarea id="inputText" spellcheck="false">🦀 rust café 日本語
+hello world
+second   line	with tabs
+</textarea>
+      </div>
+
+      <div class="inline-fields">
+        <div class="field-group">
+          <label>Display Flags (none = default -lwc)</label>
+          <div class="flags-row">
+            <label class="flag-chip"><input type="checkbox" id="flagL" checked /> -l lines</label>
+            <label class="flag-chip"><input type="checkbox" id="flagW" checked /> -w words</label>
+            <label class="flag-chip"><input type="checkbox" id="flagM" /> -m chars</label>
+            <label class="flag-chip"><input type="checkbox" id="flagC" checked /> -c bytes</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="bufSize">Stream Buffer Size</label>
+          <select id="bufSize">
+            <option value="8">8 bytes (stress UTF-8 split)</option>
+            <option value="64">64 bytes</option>
+            <option value="1024">1 KiB</option>
+            <option value="65536" selected>64 KiB (default)</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="runBtn" type="button" class="btn-primary">Run cli-wc</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span>Output &amp; Stream Metrics</span>
+        <span id="chunkBadge">0 chunks</span>
+      </div>
+
+      <div id="terminalOut" class="terminal-box">Waiting for Rust WASM runtime...</div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Lines (-l)</div>
+          <div id="mLines" class="metric-val">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Words (-w)</div>
+          <div id="mWords" class="metric-val">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Chars (-m)</div>
+          <div id="mChars" class="metric-val">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Bytes (-c)</div>
+          <div id="mBytes" class="metric-val">0</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/cli-wc">github.com/jmjlabs/cli-wc</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

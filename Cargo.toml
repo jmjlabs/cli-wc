@@ -6,12 +6,19 @@ description = "Command-line byte, line, word, and multibyte character stream cou
 license = "MIT"
 repository = "https://github.com/jmjlabs/cli-wc"
 
+[lib]
+crate-type = ["cdylib", "rlib"]
+
 [[bin]]
 name = "cli-wc"
 path = "src/main.rs"
 
+[features]
+wasm = ["dep:wasm-bindgen"]
+
 [dependencies]
 clap = { version = "4.5", features = ["derive"] }
+wasm-bindgen = { version = "0.2", optional = true }
 
 [dev-dependencies]
 assert_cmd = "2.0"

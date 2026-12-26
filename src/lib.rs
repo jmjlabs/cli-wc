@@ -1,5 +1,8 @@
 use std::io::{self, Read};
 
+#[cfg(feature = "wasm")]
+pub mod wasm;
+
 const DEFAULT_BUF_SIZE: usize = 64 * 1024;
 
 /// Aggregated stream counts produced by a single pass over input.
