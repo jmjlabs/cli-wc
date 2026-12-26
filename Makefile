@@ -18,9 +18,10 @@ fmt:
 
 build-pages:
 	rm -rf dist
-	mkdir -p dist
+	mkdir -p dist/pkg
 	cp -R web/. dist/
-	wasm-pack build --release --target web --out-dir dist/pkg -- --features wasm
+	cargo build --lib --release --target wasm32-unknown-unknown --features wasm
+	wasm-bindgen --target web --out-dir dist/pkg target/wasm32-unknown-unknown/release/cli_wc.wasm
 
 clean:
 	cargo clean
